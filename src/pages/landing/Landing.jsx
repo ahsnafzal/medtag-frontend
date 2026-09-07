@@ -47,8 +47,8 @@ const stepsData = [
   },
   {
     id: 4,
-    title: "Apple Wallet",
-    text: "Add your MedTag card to Apple Wallet for instant access during emergencies.",
+    title: "Consult Specialist",
+    text: "Seek medical advice from a certified professional.",
   },
   {
     id: 5,
@@ -75,8 +75,8 @@ function Landing() {
 
           {/* Main Heading */}
           <div className="text-center max-w-5xl mx-auto">
-            <h1 className="text-[40px] sm:text-[60px] md:text-[80px] leading-[1.1] font-[900] text-[#1a330a] tracking-tight">
-              YOUR <span className="text-[#1D7D4B]">MEDICAL HISTORY</span>
+            <h1 className="text-[30px] sm:text-[60px] md:text-[80px] leading-[1.1] font-[900] text-[#1a330a] tracking-tight">
+              YOUR <span className="text-[#1D7D4B]">DOCTOR CONSULTATION AND MEDICAL HISTORY</span>
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2c5518] to-[#4caf50]">
                 ONE TAP AWAY
@@ -84,8 +84,7 @@ function Landing() {
             </h1>
             
             <p className="text-[#315304] text-base sm:text-lg font-medium mt-6 max-w-2xl mx-auto leading-relaxed opacity-90">
-              MedTag bridges the gap between patients and providers. Securely store, 
-              organize, and share your health data instantly—anytime, anywhere.
+              MedTag securely stores your medical records and connects you with doctors anytime, anywhere.
             </p>
           </div>
 

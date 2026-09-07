@@ -11,11 +11,11 @@ function VerifyEmail() {
   const navigate = useNavigate();
   const location = useLocation();
   
-  // Get email passed from Signup page
   const email = location.state?.email; 
-  const BASE_URL = process.env.REACT_APP_BASE_URL;
+  
+  // ✅ CRITICAL FIX: Added fallback URL so it never becomes 'undefined'
+  const BASE_URL = process.env.REACT_APP_BASE_URL || "http://127.0.0.1:8000";
 
-  // Redirect if no email found (someone accessed page directly)
   if (!email) {
       return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -34,7 +34,6 @@ function VerifyEmail() {
     setLoading(true);
 
     try {
-      // ✅ Send Email + OTP to Backend
       await axios.post(`${BASE_URL}/api/verify-email/`, {
         email: email,
         otp: otp
@@ -42,7 +41,6 @@ function VerifyEmail() {
 
       setLoading(false);
 
-      // Success Alert
       await Swal.fire({
         icon: 'success',
         title: 'Account Verified!',
@@ -68,8 +66,6 @@ function VerifyEmail() {
 
   return (
     <div className="min-h-screen w-full bg-gray-50 flex items-center justify-center p-4 animate-fade-in-up">
-      
-      {/* Top Navigation */}
       <div className="absolute top-0 left-0 w-full px-6 py-6 flex justify-between items-center z-10">
         <Link to="/" className="flex items-center gap-2 group">
           <img src="/assets/logo/logo.svg" alt="Logo" className="w-8 h-8 group-hover:rotate-12 transition-transform" />
@@ -81,8 +77,6 @@ function VerifyEmail() {
       </div>
 
       <div className="bg-white rounded-[2rem] shadow-xl w-full max-w-md relative overflow-hidden mt-16 sm:mt-0">
-        
-        {/* Top Decorative Bar */}
         <div className="absolute top-0 left-0 w-full h-2 bg-[#1D7D4B]"></div>
 
         <div className="p-8 text-center">
@@ -104,7 +98,7 @@ function VerifyEmail() {
                   maxLength="6"
                   placeholder="------"
                   value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))} // Only allow numbers
+                  onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
                   className="w-full text-center text-3xl tracking-[0.5em] py-4 rounded-xl border-2 border-gray-200 focus:border-[#1D7D4B] outline-none font-bold text-gray-700 placeholder:tracking-widest transition-all focus:shadow-lg focus:shadow-green-100"
                 />
                 <p className="text-xs text-gray-400 mt-2">Enter the 6-digit code from your email</p>

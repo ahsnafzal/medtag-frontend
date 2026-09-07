@@ -109,7 +109,7 @@ function About() {
                 {[
                     { name: "Ali Hassan", role: "Chief Medical Officer", img: "/assets/team/bhatti.jpg", color: "border-blue-200" },
                     { name: "Ahsan Afzal", role: "Head of Technology", img: "/assets/team/jtt.jpg", color: "border-green-200" },
-                    { name: "Sabrina Reham", role: "Medical Director", img: "/assets/team/sab.jpg", color: "border-purple-200" },
+                    { name: "Sabrina Reham", role: "Medical Director", img: "/assets/team/sab.jpeg", color: "border-purple-200" },
                     { name: "M Rayyan", role: "Product Lead", img: "/assets/team/rayyan.jpeg", color: "border-orange-200" }
                 ].map((member, index) => (
                     <div key={index} className="flex flex-col items-center group">

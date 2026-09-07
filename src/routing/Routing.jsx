@@ -26,11 +26,15 @@ import FAQ from "../pages/faq/FAQ";
 import PrivacyPolicy from "../pages/privacy/PrivacyPolicy";
 import TermsOfService from "../pages/terms/terms";
 
-// ✅ NEW: Booking Page Import
+// Booking Page Import
 import BookingPage from "../pages/booking/BookingPage";
 
 // Doctor Pages
 import DoctorDashboard from "../pages/doctor/DoctorDashboard";
+import AdminDashboard from "../pages/Admin/AdminDashboard";
+
+// ✅ NEW: Doctor Details (Public Profile) Import
+import DoctorDetails from "../pages/patient/DoctorDetails";
 
 const Routing = () => {
   const token = getAccessToken();
@@ -67,6 +71,8 @@ const Routing = () => {
     }
   }
 
+  const role = currentUser?.role || ((currentUser?.is_superuser || currentUser?.is_staff) ? "admin" : currentUser?.user_type);
+
   return (
     <Router>
       <ScrollToTop />
@@ -102,14 +108,28 @@ const Routing = () => {
               )
             } 
           />
+
+          <Route
+            path="/admin-dashboard"
+            element={
+              role === "admin" ? (
+                <AdminDashboard />
+              ) : (
+                <Navigate to="/home" replace />
+              )
+            }
+          />
           
           {/* Patient / General Routes */}
           <Route path="/home" element={<Home />} />
           <Route path="/profile" element={<ProfileOverview />} />
           <Route path="/plans" element={<PricingPlans />} />
 
-          {/* ✅ NEW: Booking Route Added Here */}
+          {/* Booking Route */}
           <Route path="/book-appointment/:id" element={<BookingPage />} />
+
+          {/* ✅ NEW: Public Doctor Profile Route Added Here */}
+          <Route path="/doctor/:id" element={<DoctorDetails />} />
 
         </Route>
 

@@ -98,7 +98,7 @@ function Signin() {
               <p className="text-gray-500 text-lg">Select your account type to login</p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
               {/* Doctor Option */}
               <button 
                 className="group relative bg-white border-2 border-gray-100 rounded-3xl p-8 text-center hover:border-blue-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center"
@@ -122,6 +122,18 @@ function Signin() {
                 <h3 className="text-2xl font-bold text-gray-800 mb-2 group-hover:text-green-600">Patient Login</h3>
                 <p className="text-gray-500 text-sm">Access your medical history.</p>
               </button>
+
+              {/* Admin Option */}
+              <button
+                className="group relative bg-white border-2 border-gray-100 rounded-3xl p-8 text-center hover:border-purple-500 hover:shadow-xl transition-all duration-300 flex flex-col items-center"
+                onClick={() => setUserType('admin')}
+              >
+                <div className="w-20 h-20 bg-purple-50 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <span className="text-4xl">🛡️</span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-2 group-hover:text-purple-600">Admin Login</h3>
+                <p className="text-gray-500 text-sm">Manage users and platform controls.</p>
+              </button>
             </div>
             
             <div className="mt-12 text-center space-y-4">
@@ -138,17 +150,21 @@ function Signin() {
   return (
     <div className="min-h-screen w-full bg-gray-50 flex items-center justify-center p-4 py-8 animate-fade-in-up">
       <div className="bg-white rounded-[2rem] shadow-xl w-full max-w-lg p-8 md:p-12 relative overflow-hidden">
-        <div className={`absolute top-0 left-0 w-full h-2 ${userType === 'doctor' ? 'bg-blue-500' : 'bg-[#1D7D4B]'}`}></div>
+        <div className={`absolute top-0 left-0 w-full h-2 ${
+          userType === 'doctor' ? 'bg-blue-500' : userType === 'admin' ? 'bg-purple-600' : 'bg-[#1D7D4B]'
+        }`}></div>
 
         <div className="mb-8">
             <button onClick={() => setUserType(null)} className="text-gray-400 hover:text-gray-600 mb-6 flex items-center gap-1 text-sm font-medium transition-colors">
               ← Change Account Type
             </button>
             <div className="flex items-center gap-3 mb-2">
-                <div className={`p-2 rounded-lg ${userType === 'doctor' ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'}`}>
-                   {userType === 'doctor' ? '👨‍⚕️' : '🏥'}
+                <div className={`p-2 rounded-lg ${
+                  userType === 'doctor' ? 'bg-blue-100 text-blue-600' : userType === 'admin' ? 'bg-purple-100 text-purple-600' : 'bg-green-100 text-green-600'
+                }`}>
+                   {userType === 'doctor' ? '👨‍⚕️' : userType === 'admin' ? '🛡️' : '🏥'}
                 </div>
-                <span className={`text-sm font-bold uppercase tracking-wider ${userType === 'doctor' ? 'text-blue-600' : 'text-green-600'}`}>
+                <span className={`text-sm font-bold uppercase tracking-wider ${userType === 'doctor' ? 'text-blue-600' : userType === 'admin' ? 'text-purple-600' : 'text-green-600'}`}>
                     {userType} Login
                 </span>
             </div>
@@ -178,12 +194,12 @@ function Signin() {
             </div>
             
             <div className="flex justify-end">
-              <Link to="/forgot-password" className={`text-sm font-bold hover:underline ${userType === 'doctor' ? 'text-blue-600' : 'text-[#1D7D4B]'}`}>Forgot Password?</Link>
+              <Link to="/forgot-password" className={`text-sm font-bold hover:underline ${userType === 'doctor' ? 'text-blue-600' : userType === 'admin' ? 'text-purple-600' : 'text-[#1D7D4B]'}`}>Forgot Password?</Link>
             </div>
           
           <button 
             className={`w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 mt-2
-              ${userType === 'doctor' ? 'bg-blue-600 hover:bg-blue-700 shadow-blue-200' : 'bg-[#1D7D4B] hover:bg-[#155e38] shadow-green-200'}`}
+              ${userType === 'doctor' ? 'bg-blue-600 hover:bg-blue-700 shadow-blue-200' : userType === 'admin' ? 'bg-purple-600 hover:bg-purple-700 shadow-purple-200' : 'bg-[#1D7D4B] hover:bg-[#155e38] shadow-green-200'}`}
             type="submit" disabled={loading}
           >
             {loading ? <ButtonLoader1 /> : `Login as ${userType}`}
@@ -193,7 +209,7 @@ function Signin() {
         <div className="mt-8 text-center">
             <p className="text-sm text-gray-500 mb-4">Or sign in with</p>
             <SocialLogin />
-            <p className="text-gray-600 text-sm mt-6">Don't have an account? <Link to="/sign-up" className={`font-bold hover:underline ${userType === 'doctor' ? 'text-blue-600' : 'text-[#1D7D4B]'}`}>Sign up</Link></p>
+            <p className="text-gray-600 text-sm mt-6">Don't have an account? <Link to="/sign-up" className={`font-bold hover:underline ${userType === 'doctor' ? 'text-blue-600' : userType === 'admin' ? 'text-purple-600' : 'text-[#1D7D4B]'}`}>Sign up</Link></p>
         </div>
       </div>
     </div>

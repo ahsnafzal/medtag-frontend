@@ -71,7 +71,8 @@ const processFileData = (fileData) => {
 };
 
 const useFiles = () => {
-  const BASE_URL = process.env.REACT_APP_BASE_URL;
+  // ✅ CRITICAL FIX: Added fallback URL to prevent 'undefined' errors
+  const BASE_URL = process.env.REACT_APP_BASE_URL || "http://127.0.0.1:8000";
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);

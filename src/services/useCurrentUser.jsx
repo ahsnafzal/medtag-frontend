@@ -4,7 +4,7 @@ import GlobalContext from "../context/GlobalContext";
 import { removeAccessToken, removeRefreshToken } from "../storage/storage";
 
 const useCurrentUser = () => {
-  const BASE_URL = process.env.REACT_APP_BASE_URL;
+  const BASE_URL = process.env.REACT_APP_BASE_URL || "http://127.0.0.1:8000";
   // Get userInfo from context so we can return it as 'currentUser'
   const { userInfo, setUserInfo, setUpdateResponse } = useContext(GlobalContext);
   const [loading, setLoading] = useState(false);

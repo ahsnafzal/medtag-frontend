@@ -11,6 +11,8 @@ const config = {
     },
   },
   assetsUrl: "",
-  baseUrl: "http://localhost:8000",  // Backend laptop IP
+  baseUrl:
+    process.env.REACT_APP_BASE_URL ||
+    (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : ""),
 };
 export default config;

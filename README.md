@@ -46,6 +46,13 @@ REACT_APP_WALLET_SANDBOX=true
 REACT_APP_WALLET_SANDBOX_OTP=4242
 ```
 
+For Vercel, add the same `REACT_APP_*` variables in the project settings for
+the Production environment. Set `REACT_APP_BASE_URL` to the deployed backend
+origin, without a trailing `/api`, and set the Stripe publishable key to the
+key for the intended Stripe environment. These values are embedded in the
+browser bundle at build time, so never put private backend or Stripe secret
+keys in them.
+
 `REACT_APP_BASE_URL` should point to the backend origin, without a trailing `/api`. The wallet variables are only needed when testing the sandbox wallet flow. Never commit secret keys or production credentials; Create React App exposes `REACT_APP_*` values in the browser bundle.
 
 Start the development server:
@@ -85,7 +92,10 @@ Set production API and public Stripe configuration in the deployment environment
 npm run build
 ```
 
-Deploy the generated `build/` directory to a static host configured to serve `index.html` for client-side routes. Configure the backend CORS policy and authentication settings for the deployed frontend origin.
+Vercel uses the included `vercel.json` to build the `build/` directory and
+rewrite client-side routes to `index.html`. Configure the backend CORS policy,
+allowed hosts, cookie settings, and authentication settings for the deployed
+frontend origin.
 
 ## Project structure
 
