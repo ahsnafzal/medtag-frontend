@@ -13,7 +13,6 @@ import {
   PiRuler,
   PiScales,
   PiPencilSimple,
-  PiUser,
   PiX,
   PiCheck,
   PiCameraPlus,

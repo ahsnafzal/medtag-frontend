@@ -4,10 +4,9 @@ import * as Yup from "yup";
 import { Link, useNavigate } from "react-router-dom";
 import useSignup from "../../../services/useSignup";
 import { ButtonLoader1 } from "../../../components/shared/ButtonLoaders";
-import { SocialLogin } from "./components/SocialLogin";
 import {
-  PiEyeSlash, PiEyeLight, PiDrop, PiRuler, PiScales,
-  PiGenderIntersex, PiUser, PiEnvelopeSimple, PiPhone, PiCalendarBlank,
+  PiEyeSlash, PiEyeLight,
+  PiGenderIntersex, PiUser, PiEnvelopeSimple, PiCalendarBlank,
   PiStethoscope, PiBuildings, PiClock, PiIdentificationCard, PiPlus, PiMinus,
   PiImage
 } from "react-icons/pi";
@@ -209,11 +208,13 @@ function Signup() {
   });
 
   // ✅ Update Formik when specList changes
+  const { setFieldValue } = formik;
+
   useEffect(() => {
     // Filter empty values and join them
     const combinedSpecs = specList.filter(s => s !== "").join(", ");
-    formik.setFieldValue("specialization", combinedSpecs);
-  }, [specList]);
+    setFieldValue("specialization", combinedSpecs);
+  }, [setFieldValue, specList]);
 
   // ✅ Helper to handle dynamic spec changes
   const handleSpecChange = (index, value) => {
@@ -373,7 +374,7 @@ function Signup() {
               <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Gender *</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400"><PiGenderIntersex size={18} /></div>
-                <select name="gender" {...formik.getFieldProps('gender')} className="w-full pl-9 pr-4 py-3 rounded-xl bg-gray-50 border-2 border-gray-100 focus:bg-white focus:border-green-500 outline-none transition-all font-medium appearance-none bg-white">
+                <select name="gender" {...formik.getFieldProps('gender')} className="w-full pl-9 pr-4 py-3 rounded-xl bg-gray-50 border-2 border-gray-100 focus:bg-white focus:border-green-500 outline-none transition-all font-medium appearance-none">
                   <option value="">Select</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>

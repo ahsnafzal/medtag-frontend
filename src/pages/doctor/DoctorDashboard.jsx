@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect, useRef, useMemo } from "react";
+import React, { useState, useContext, useEffect, useRef, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -9,9 +9,9 @@ import { PageLoader } from "../../components/shared/PageLoader";
 import {
   PiUsersThree, PiCalendarCheck, PiFirstAidKit, PiSignOut, PiBell, PiGear,
   PiTrendUp, PiChartPieSlice, PiCheck, PiX, PiXCircle,
-  PiChatCircleText, PiVideoCamera, PiPhoneCall, PiPaperPlaneRight, PiPhoneDisconnect,
+  PiChatCircleText, PiVideoCamera, PiPaperPlaneRight, PiPhoneDisconnect,
   PiPaperclip, PiFile, PiImage, PiUser, PiCheckCircle,
-  PiWallet, PiMoney, PiClock, PiBank, PiTrash, PiPlus, PiPencilSimple
+  PiWallet, PiClock, PiBank, PiTrash, PiPlus
 } from "react-icons/pi";
 import { MdClose } from "react-icons/md";
 
@@ -59,14 +59,17 @@ const DoctorDashboard = () => {
   const [walletInfo, setWalletInfo] = useState(null);
   const [loadingWallet, setLoadingWallet] = useState(false);
   const [payoutMethod, setPayoutMethod] = useState(null);
-  const [fetchingPayout, setFetchingPayout] = useState(false);
+  const [, setFetchingPayout] = useState(false);
 
   const messagesEndRef = useRef(null);
   const messageCountsRef = useRef({});
 
-  const confirmedApts = (allAppointments?.length ? allAppointments : appointments)?.filter(
-    (apt) => apt.status === "confirmed" && ["paid", "pending"].includes(apt.payment_status)
-  ) || [];
+  const confirmedApts = useMemo(
+    () => (allAppointments?.length ? allAppointments : appointments)?.filter(
+      (apt) => apt.status === "confirmed" && ["paid", "pending"].includes(apt.payment_status)
+    ) || [],
+    [allAppointments, appointments]
+  );
 
   useEffect(() => {
     chatAptRef.current = chatApt;
@@ -157,7 +160,7 @@ const DoctorDashboard = () => {
       notificationSocketRef.current = null;
       ws.close();
     };
-  }, [WS_URL, userInfo?.id]);
+  }, [WS_URL, userInfo?.id, confirmedApts, patients]);
 
   useEffect(() => {
     const ws = notificationSocketRef.current;
@@ -171,21 +174,7 @@ const DoctorDashboard = () => {
     ws.send(JSON.stringify({ action: "monitor_patients", patient_ids: Array.from(new Set(patientIds)) }));
   }, [confirmedApts, patients]);
 
-  // ✅ REAL-TIME WALLET POLLING (Every 5 seconds)
-  useEffect(() => {
-    let interval;
-    if (activeTab === "wallet") {
-      fetchWalletInfo();
-      fetchPayoutMethod();
-      interval = setInterval(() => {
-        fetchWalletInfo(true); // silent fetch
-        fetchPayoutMethod(true);
-      }, 5000);
-    }
-    return () => clearInterval(interval);
-  }, [activeTab]);
-
-  const fetchWalletInfo = async (silent = false) => {
+  const fetchWalletInfo = useCallback(async (silent = false) => {
     if (!silent) setLoadingWallet(true);
     try {
       const token = getAccessToken();
@@ -198,9 +187,9 @@ const DoctorDashboard = () => {
     } finally {
       if (!silent) setLoadingWallet(false);
     }
-  };
+  }, [BASE_URL]);
 
-  const fetchPayoutMethod = async (silent = false) => {
+  const fetchPayoutMethod = useCallback(async (silent = false) => {
     if (!silent) setFetchingPayout(true);
     try {
       const token = getAccessToken();
@@ -215,7 +204,21 @@ const DoctorDashboard = () => {
     } finally {
       if (!silent) setFetchingPayout(false);
     }
-  };
+  }, [BASE_URL]);
+
+  // ✅ REAL-TIME WALLET POLLING (Every 5 seconds)
+  useEffect(() => {
+    let interval;
+    if (activeTab === "wallet") {
+      fetchWalletInfo();
+      fetchPayoutMethod();
+      interval = setInterval(() => {
+        fetchWalletInfo(true); // silent fetch
+        fetchPayoutMethod(true);
+      }, 5000);
+    }
+    return () => clearInterval(interval);
+  }, [activeTab, fetchWalletInfo, fetchPayoutMethod]);
 
   // ✅ STRIPE CONNECT ONBOARDING (GENERATE LINK & REDIRECT)
   const handleManagePayoutMethod = async () => {
@@ -274,7 +277,7 @@ const DoctorDashboard = () => {
       
       verifyAccount();
     }
-  }, [BASE_URL]);
+  }, [BASE_URL, fetchPayoutMethod]);
 
   // ✅ DELETE PAYOUT METHOD
   const handleDeletePayoutMethod = async () => {
@@ -1442,7 +1445,7 @@ const DoctorDashboard = () => {
 
                 {/* E-Prescription */}
                 <div className="flex flex-col h-1/2 min-h-[250px]">
-                  <label className="block text-xs font-bold text-gray-600 mb-2 uppercase tracking-wider flex items-center gap-1">
+                  <label className="inline-grid text-xs font-bold text-gray-600 mb-2 uppercase tracking-wider items-center gap-1">
                     E-Prescription <span className="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full ml-1 normal-case font-bold">Shared with Patient</span>
                   </label>
                   <textarea

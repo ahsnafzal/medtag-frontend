@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext, useMemo } from "react";
+import { useState, useEffect, useContext, useMemo, useCallback } from "react";
 import axios from "axios"; 
 import Swal from "sweetalert2";
 import GlobalContext from "../context/GlobalContext";
@@ -12,7 +12,7 @@ const usePatientData = (refreshSignal = 0) => {
   const [appointments, setAppointments] = useState([]); // ✅ New state for appointments
   const [loading, setLoading] = useState(true);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     const token = getAccessToken();
     if (!token) {
       setLoading(false);
@@ -38,11 +38,11 @@ const usePatientData = (refreshSignal = 0) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [BASE_URL]);
 
   useEffect(() => {
     fetchData();
-  }, [BASE_URL, refreshSignal]);
+  }, [fetchData, refreshSignal]);
 
   // ✅ Process Payment Function
   const processPayment = async (appointmentId, method) => {

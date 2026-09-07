@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext, useRef, useMemo } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import GlobalContext from "../../context/GlobalContext";
 import usePatientData from "../../services/usePatientData";
@@ -109,7 +109,6 @@ function Home() {
   const { userInfo } = useContext(GlobalContext);
   const [refreshTrigger, setRefreshTrigger] = useState(false);
   const { doctors, appointments, loading: dataLoading } = usePatientData(refreshTrigger);
-  const navigate = useNavigate();
 
   // âœ… CORE STATES
   const [previewFile, setPreviewFile] = useState(null);
@@ -233,7 +232,7 @@ function Home() {
   const [callApt, setCallApt] = useState(null);
   const callAptRef = useRef(null);
   const [incomingCall, setIncomingCall] = useState(null);
-  const [activeCallData, setActiveCallData] = useState(null);
+  const [, setActiveCallData] = useState(null);
 
   useEffect(() => { callAptRef.current = callApt; }, [callApt]);
 
@@ -2276,7 +2275,7 @@ function RescheduleModal({ apt, doctor, BASE_URL, onClose, onConfirm }) {
       setFetchingSlots(false);
     };
     fetchSlots();
-  }, [selectedDate, doctor, hasAvailability, BASE_URL]);
+  }, [selectedDate, doctor, hasAvailability, BASE_URL, apt.id]);
 
   const handleConfirm = () => {
     if (hasAvailability) {
